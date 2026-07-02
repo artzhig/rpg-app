@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Квест — RPG-трекер</title>
+
+<meta name="theme-color" content="#15132A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Квест">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <div id="toast-layer"></div>
+
+  <header class="app-header">
+    <div class="brand">Квест<span>.</span></div>
+    <div class="streak-pill" id="streakPill">🔥 <span id="streakValue">0</span></div>
+  </header>
+
+  <!-- ============ TODAY ============ -->
+  <section class="screen active" id="screen-today">
+    <div class="level-card">
+      <div class="level-row">
+        <div>
+          <div class="level-label">Уровень</div>
+        </div>
+        <div class="level-number" id="levelNumber">1</div>
+      </div>
+      <div class="xp-bar-track"><div class="xp-bar-fill" id="xpBarFill" style="width:0%"></div></div>
+      <div class="xp-bar-caption" id="xpBarCaption">0 / 100 XP до след. уровня</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title" id="dayFocusLabel">Фокус дня</div>
+      <div class="day-focus" id="dayFocusText">—</div>
+      <div class="quest-list" id="questList"></div>
+      <button class="add-quest-btn" id="openAddQuest">+ Добавить свой квест</button>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section class="screen" id="screen-profile">
+    <div class="section">
+      <div class="section-title">Характеристики</div>
+    </div>
+    <div class="radar-wrap">
+      <svg id="radarSvg" viewBox="0 0 260 260" width="240" height="240"></svg>
+      <div class="stat-legend" id="statLegend"></div>
+    </div>
+    <div class="data-actions">
+      <button class="btn btn-ghost" id="exportBtn">⬇ Экспорт данных</button>
+      <button class="btn btn-ghost" id="importBtn">⬆ Импорт данных</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+    <p class="footnote">Данные хранятся только на этом устройстве. Экспортируй файл, если хочешь перенести прогресс на другой телефон.</p>
+  </section>
+
+  <!-- ============ ACHIEVEMENTS ============ -->
+  <section class="screen" id="screen-achievements">
+    <div class="section">
+      <div class="section-title">Достижения</div>
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ WEEK ============ -->
+  <section class="screen" id="screen-week">
+    <div class="section">
+      <div class="section-title">Итоги 7 дней</div>
+    </div>
+    <div class="summary-card">
+      <div id="weekBars"></div>
+      <div class="summary-total" id="weekTotal">Квестов выполнено: 0</div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-screen="today"><span class="nav-icon">🗺️</span>Сегодня</button>
+    <button class="nav-btn" data-screen="profile"><span class="nav-icon">🧙</span>Профиль</button>
+    <button class="nav-btn" data-screen="achievements"><span class="nav-icon">🏆</span>Ачивки</button>
+    <button class="nav-btn" data-screen="week"><span class="nav-icon">📈</span>Неделя</button>
+  </nav>
+</div>
+
+<!-- Add custom quest modal -->
+<div class="modal-overlay" id="addQuestModal">
+  <div class="modal-sheet">
+    <div class="modal-title">Новый квест</div>
+    <label class="field-label" for="questTitleInput">Название</label>
+    <input class="field-input" id="questTitleInput" type="text" placeholder="Например: Прочитать главу книги" maxlength="60">
+
+    <label class="field-label" for="questXpInput">Награда, XP</label>
+    <input class="field-input" id="questXpInput" type="number" min="1" max="200" placeholder="20">
+
+    <label class="field-label">Характеристика</label>
+    <div class="stat-choice-row" id="statChoiceRow"></div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelAddQuest">Отмена</button>
+      <button class="btn btn-primary" id="confirmAddQuest">Добавить</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
